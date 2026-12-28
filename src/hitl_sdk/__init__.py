@@ -1,6 +1,20 @@
 """Universal external HITL contract."""
 
 from .auth_policy import AuthPolicy, UnlockWindow
+from .auth_verifier import (
+    DEFAULT_RISK_TIERS,
+    DEFAULT_UNLOCK_TIER,
+    KNOWN_TIERS,
+    AuthCoreVerifier,
+    AuthVerifier,
+    HttpAuthVerifier,
+    NoneAuthVerifier,
+    VerificationContext,
+    VerificationError,
+    VerificationResult,
+    auth_verifier_from_env,
+    parse_risk_tier_map,
+)
 from .contract import (
     ApprovalError,
     ApprovalRequest,
@@ -19,6 +33,18 @@ from .contract import (
 __all__ = [
     "AuthPolicy",
     "UnlockWindow",
+    "DEFAULT_RISK_TIERS",
+    "DEFAULT_UNLOCK_TIER",
+    "KNOWN_TIERS",
+    "AuthCoreVerifier",
+    "AuthVerifier",
+    "HttpAuthVerifier",
+    "NoneAuthVerifier",
+    "VerificationContext",
+    "VerificationError",
+    "VerificationResult",
+    "auth_verifier_from_env",
+    "parse_risk_tier_map",
     "ApprovalError",
     "ApprovalRequest",
     "ApprovalResponse",

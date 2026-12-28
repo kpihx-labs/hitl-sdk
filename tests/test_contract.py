@@ -28,7 +28,7 @@ def make_request(**overrides):
     data = {
         "service": "mail-proxy",
         "action": "message-send",
-        "actor": "dona-ubuntu",
+        "actor": "operator-1",
         "rationale": "Reply to inbound thread",
         "payload": payload,
         "locked_fields": ["to"],

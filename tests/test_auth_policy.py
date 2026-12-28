@@ -7,7 +7,7 @@ from hitl_sdk import ApprovalRequest, AuthPolicy, UnlockWindow
 
 
 def make_request(**overrides):
-    data = {"service": "mail-proxy", "action": "message-send", "actor": "dona-ubuntu", "payload": {"to": "a@example.org"}}
+    data = {"service": "mail-proxy", "action": "message-send", "actor": "operator-1", "payload": {"to": "a@example.org"}}
     data.update(overrides)
     return ApprovalRequest(**data)
 
@@ -21,9 +21,9 @@ class AuthPolicyTests(unittest.TestCase):
     def test_sudo_cache_window(self):
         policy = AuthPolicy.from_dict({"sudo_cache_sec": 300})
         now = 1_700_000_000.0
-        req = make_request(actor="dona-ubuntu")
-        self.assertEqual(policy.evaluate(req, now + 100, cache_since=now, cache_actor="dona-ubuntu"), (True, "sudo_cache"))
-        self.assertEqual(policy.evaluate(req, now + 400, cache_since=now, cache_actor="dona-ubuntu"), (False, "require_hitl"))
+        req = make_request(actor="operator-1")
+        self.assertEqual(policy.evaluate(req, now + 100, cache_since=now, cache_actor="operator-1"), (True, "sudo_cache"))
+        self.assertEqual(policy.evaluate(req, now + 400, cache_since=now, cache_actor="operator-1"), (False, "require_hitl"))
         self.assertEqual(policy.evaluate(req, now + 100, cache_since=now, cache_actor="other"), (False, "require_hitl"))
 
     def test_one_off_window_and_scope(self):
@@ -34,7 +34,7 @@ class AuthPolicyTests(unittest.TestCase):
                         "id": "maintenance",
                         "start": 1_700_000_000,
                         "end": 1_700_000_600,
-                        "actor": "dona-ubuntu",
+                        "actor": "operator-1",
                         "action": "message-send",
                     }
                 ]
@@ -58,7 +58,7 @@ class AuthPolicyTests(unittest.TestCase):
     def test_explicit_lock_overrides_everything(self):
         policy = AuthPolicy.from_dict({"sudo_cache_sec": 300, "explicit_lock": True})
         now = 1_700_000_000.0
-        self.assertEqual(policy.evaluate(make_request(), now, cache_since=now, cache_actor="dona-ubuntu"), (False, "explicit_lock"))
+        self.assertEqual(policy.evaluate(make_request(), now, cache_since=now, cache_actor="operator-1"), (False, "explicit_lock"))
 
     def test_roundtrip_and_validation(self):
         data = {"sudo_cache_sec": 60, "windows": [{"id": "w", "start": "08:00", "end": "09:00"}]}
