@@ -1,0 +1,13 @@
+[project]
+name = "hitl-sdk"
+version = "0.2.0"
+license = "BUSL-1.1"
+license-files = ["LICENSE"]
+authors = [{ name = "KpihX", email = "kapoivha@gmail.com" }]
+description = "Universal external HITL contract, signing and backends for agnostic services"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.10.3,<0.11.0"]
+build-backend = "uv_build"
